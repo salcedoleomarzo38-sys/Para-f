@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para M ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #3b0a2a, #0f0f0f);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 { margin-top: 20px; color: #ff9ebc; }
+
+.frase {
+    font-size: 1.25em;
+    margin: 20px auto;
+    max-width: 90%;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.tree {
+    position: relative;
+    width: 320px;
+    height: 420px;
+    margin: 0 auto;
+}
+
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 145px;
+    width: 30px;
+    height: 100px;
+    background: #6b3e26;
+    border-radius: 10px;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    transform: rotate(45deg);
+    animation: float 4s infinite ease-in-out;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    border-radius: 50%;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+@keyframes float {
+    0%,100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(-6px); }
+}
+
+.contador {
+    margin-top: 15px;
+    font-size: 1.15em;
+    color: #ffd6e0;
+}
+
+.boton {
+    margin: 15px 5px;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+}
+
+.boton.no {
+    background: #777;
+}
+
+.respuesta {
+    margin-top: 15px;
+    font-size: 1.2em;
+    color: #ffb6c9;
+    display: none;
+}
+
+.qr { margin-top: 25px; }
+
+footer { margin: 20px; font-size: 1em; color: #ff9ebc; }
+</style>
+</head>
+
+<body>
+
+<h1>Mi amor por ti comenzó hace...</h1>
+
+<div class="frase">
+“El amor que siento por ti es enorme y quiero entregartelo todo,
+por eso quiero que seas mi San Valentín, este y muchísimos más.
+¿Aceptas? &lt;3”
+</div>
+
+<div class="tree" id="tree">
+    <div class="trunk"></div>
+</div>
+
+<div class="contador" id="contador"></div>
+
+<!-- BOTONES -->
+<div>
+    <button class="boton" id="botonSi">Sí acepto 💖</button>
+    <button class="boton no" id="botonNo">No 😅</button>
+</div>
+
+<div class="respuesta" id="respuesta">
+💞 Sabía que dirías que sí 💞<br>
+Gracias por hacer esto tan especial ✨
+</div>
+
+<div class="qr">
+<p>Escanea para escuchar nuestra canción 🎶</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://open.spotify.com/track/5EwWE1dReiNPEJ9xpUL0ZS">
+</div>
+
+<footer>💞 L y M 💞</footer>
+
+<script>
+// 🎵 Spotify
+const spotifyLink = "https://open.spotify.com/track/5EwWE1dReiNPEJ9xpUL0ZS";
+
+// 📅 Fecha inicio
+const fechaInicio = new Date(2025, 3, 9, 0, 0, 0);
+
+// ⏱️ Contador
+function actualizarContador() {
+    const ahora = new Date();
+    let diff = ahora - fechaInicio;
+
+    let s = Math.floor(diff / 1000);
+    let m = Math.floor(s / 60);
+    let h = Math.floor(m / 60);
+    let d = Math.floor(h / 24);
+    let mo = Math.floor(d / 30);
+
+    s%=60; m%=60; h%=24; d%=30;
+    contador.innerHTML =
+    `${mo} meses, ${d} días, ${h} horas, ${m} minutos y ${s} segundos ❤️`;
+}
+setInterval(actualizarContador,1000); actualizarContador();
+
+// 🌳 Árbol de corazones
+const tree = document.getElementById("tree");
+for(let i=0;i<85;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.style.left=150+(Math.random()-0.5)*200+"px";
+    h.style.top=80+Math.random()*200+"px";
+    h.style.animationDelay=Math.random()*4+"s";
+    tree.appendChild(h);
+}
+
+// 💖 Botón SÍ
+const botonSi = document.getElementById("botonSi");
+const respuesta = document.getElementById("respuesta");
+
+botonSi.addEventListener("click", ()=>{
+    botonSi.style.display="none";
+    document.getElementById("botonNo").style.display="none";
+    respuesta.style.display="block";
+    window.open(spotifyLink,"_blank");
+});
+
+// 😅 Botón NO (simple y respetuoso)
+const botonNo = document.getElementById("botonNo");
+botonNo.addEventListener("click", ()=>{
+    alert("😌 Está bien, gracias por tu sinceridad 💖");
+});
+</script>
+
+</body>
+</html>
